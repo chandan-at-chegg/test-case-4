@@ -1,0 +1,20 @@
+Phishing Red-Flag Worksheet - Student Submission
+
+1. Sender-domain vs. organization-domain mismatch
+The message is sent from it-support@sunrise-creditunion-secure.com. Sunrise Credit Union's actual domain would not include the extra "-secure" qualifier tacked on like this - attackers commonly register lookalike domains that add trustworthy-sounding words (secure, verify, official) to a real brand name to make the address look legitimate at a glance. A quick WHOIS lookup or checking the domain against the organization's official IT directory would confirm this domain isn't registered to Sunrise Credit Union.
+
+2. Sender-domain vs. link-domain mismatch
+Independently of point 1, the embedded link goes to sunrise-cu-mailverify.net - a third domain entirely, unrelated to either the real organization or the sender's own (already fake) domain. In a genuine internal email, the link would typically stay on the same verified corporate domain the message claims to be from. Having three different domains in play (real org, sender, link) is a compounding red flag, and it also means that even if someone recognized the sender's domain as suspicious, hovering over the link would reveal a second, independent warning sign.
+
+3. Urgency and threat language
+The subject line and body both lean on time pressure ("Action Required Within 24 Hours") and loss-based threats ("permanent suspension of your email access"). This combination of a short deadline and a severe, hard-to-reverse consequence is a classic urgency/scarcity social-engineering technique - it's designed to trigger a fast, emotional response rather than the slower, more analytical thinking that would lead someone to double-check the sender.
+
+4. Credential harvesting request
+The email directs the reader to click a link and submit their employee ID and password to "verify" the account. This is textbook credential harvesting: legitimate account or mailbox issues at most organizations are resolved by logging into a known, bookmarked internal portal directly (never via an emailed link), or by contacting the helpdesk through a verified phone number or ticketing system.
+
+5. Generic/impersonal greeting
+"Dear Valued Employee" is a mass-mailer greeting rather than a personalized one. A real, individually-triggered IT notice about one person's mailbox quota would typically use the employee's actual name (and often reference account-specific details like current usage in GB). The generic salutation suggests this was blasted to a large list indiscriminately, which is consistent with a phishing campaign rather than a targeted system alert.
+
+Additional observations (beyond the required items): I'd also recommend checking the email's SPF/DKIM/DMARC authentication results if available, since a domain mismatch like this often also fails authentication checks. From a training standpoint, this email is a good example of authority + urgency + loss-aversion being combined - three separate psychological levers used together, which is common in more convincing phishing attempts.
+
+Recommended action: Do not click the link, do not enter any credentials, forward the email to IT/Security using the official reporting process, and then delete it. If in doubt about a mailbox quota, log into the internal system directly rather than via any emailed link.
